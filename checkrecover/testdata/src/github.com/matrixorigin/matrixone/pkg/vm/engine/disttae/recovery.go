@@ -11,7 +11,7 @@ func (*Engine) LoadDatabaseCloneSources() {
 	go func() { _ = recover() }() // want "unsafe recover"
 }
 
-func (*Transaction) dumpInsertBatchLocked() {
+func (*Transaction) spillWorkspaceBatchesLocked() {
 	prepare := func() { defer func() { _ = recover() }() }
 	prepare()
 	go func() { _ = recover() }() // want "unsafe recover"
