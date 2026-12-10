@@ -31,6 +31,9 @@ func TestMessageUsesSourceProvenance(t *testing.T) {
 		{"AMD64 bf16 SIMD view", "github.com/matrixorigin/matrixone/pkg/vectorindex/metric", "distance_func_narrow_amd64.go", false, true},
 		{"AMD64 f16 SIMD view", "github.com/matrixorigin/matrixone/pkg/vectorindex/metric", "distance_func_narrow_f16_amd64.go", false, true},
 		{"scalar metric remains forbidden", "github.com/matrixorigin/matrixone/pkg/vectorindex/metric", "distance_func_narrow.go", false, false},
+		{"XCall SDK bridge", "github.com/matrixorigin/matrixone/pkg/common/xcall", "xcall.go", false, true},
+		{"XCall bridge tests remain forbidden", "github.com/matrixorigin/matrixone/pkg/common/xcall", "xcall_test.go", false, false},
+		{"XCall builtin remains forbidden", "github.com/matrixorigin/matrixone/pkg/sql/plan/function", "cxcall.go", false, false},
 		{"unrelated cgo source", "github.com/matrixorigin/matrixone/pkg/common/docfilter", "other.go", true, false},
 	} {
 		t.Run(tt.name, func(t *testing.T) {

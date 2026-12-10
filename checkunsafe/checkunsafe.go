@@ -38,6 +38,9 @@ var importWhiteList = []string{
 	"github.com/matrixorigin/matrixone/pkg/common/reuse/mpool_based.go",
 	"github.com/matrixorigin/matrixone/pkg/common/system/notify_linux.go",
 	"github.com/matrixorigin/matrixone/pkg/common/util/unsafe.go",
+	// The one bridge to the purego-loaded XCall SDK: mirrors XCVector and
+	// passes vector memory to C. Its callers stay free of unsafe.
+	"github.com/matrixorigin/matrixone/pkg/common/xcall/xcall.go",
 	"github.com/matrixorigin/matrixone/pkg/container/hashtable/common.go",
 	"github.com/matrixorigin/matrixone/pkg/container/hashtable/hash.go",
 	"github.com/matrixorigin/matrixone/pkg/container/hashtable/hash_amd64.go",
