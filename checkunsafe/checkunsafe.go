@@ -41,6 +41,10 @@ var importWhiteList = []string{
 	// The one bridge to the purego-loaded XCall SDK: mirrors XCVector and
 	// passes vector memory to C. Its callers stay free of unsafe.
 	"github.com/matrixorigin/matrixone/pkg/common/xcall/xcall.go",
+	// usearch filtered search: passes the usearch index handle and the
+	// caller's query pointer to the XCall SDK. Formerly approved as CGo
+	// (cgoWhiteList) with the same unsafe use.
+	"github.com/matrixorigin/matrixone/pkg/vectorindex/usearchex/search.go",
 	"github.com/matrixorigin/matrixone/pkg/container/hashtable/common.go",
 	"github.com/matrixorigin/matrixone/pkg/container/hashtable/hash.go",
 	"github.com/matrixorigin/matrixone/pkg/container/hashtable/hash_amd64.go",
