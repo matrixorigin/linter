@@ -33,6 +33,9 @@ func TestMessageUsesSourceProvenance(t *testing.T) {
 		{"scalar metric remains forbidden", "github.com/matrixorigin/matrixone/pkg/vectorindex/metric", "distance_func_narrow.go", false, false},
 		{"XCall SDK bridge", "github.com/matrixorigin/matrixone/pkg/common/xcall", "xcall.go", false, true},
 		{"XCall bridge tests remain forbidden", "github.com/matrixorigin/matrixone/pkg/common/xcall", "xcall_test.go", false, false},
+		{"usearch search through the XCall SDK", "github.com/matrixorigin/matrixone/pkg/vectorindex/usearchex", "search.go", false, true},
+		{"usearch search as historic cgo", "github.com/matrixorigin/matrixone/pkg/vectorindex/usearchex", "search.go", true, true},
+		{"XCall usearch bridge tests remain forbidden", "github.com/matrixorigin/matrixone/pkg/common/xcall", "usearch_test.go", false, false},
 		{"XCall builtin remains forbidden", "github.com/matrixorigin/matrixone/pkg/sql/plan/function", "cxcall.go", false, false},
 		{"unrelated cgo source", "github.com/matrixorigin/matrixone/pkg/common/docfilter", "other.go", true, false},
 	} {
